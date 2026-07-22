@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sojo’s Makeup Store</title>
+
+<style>
+body {font-family: Arial; background:#fff0f6; margin:0;}
+
+header {
+    background:#ff69b4;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+h2 {text-align:center; color:#ff1493;}
+
+.container {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.producto {
+    background:white;
+    width:260px;
+    margin:15px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+img {width:100%; border-radius:10px;}
+
+select, button {margin-top:8px; padding:8px;}
+
+button {
+    background:#ff69b4;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#carritoBox {
+    position:fixed;
+    top:10px;
+    right:10px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    width:260px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sojo’s Makeup Store </h1>
+<p>Domicilios a Valledupar y envios a todo el pais</p>
+</header>
+
+<!-- 🛒 CARRITO -->
+<div id="carritoBox">
+<h3>🛒 Carrito</h3>
+<ul id="carritoLista"></ul>
+<p>Total: $<span id="total">0</span></p>
+<button onclick="comprarTodo()">Comprar</button>
+<button onclick="vaciarCarrito()">Vaciar</button>
+</div>
+
+<!-- ROSTRO -->
+<h2>Rostro</h2>
+<div class="container">
+
+<div class="producto">
+<img src="IMAGENES/ruborencrema (2).webp">
+<h3>Blush en crema</h3>
+<p>$14.000</p>
+<button onclick="agregarCarrito('Blush en crema',14000,'b1')">Agregar</button>
+</div>
+
+<div class="producto">
+<img id="blush2" src="IMAGENES/ruborenpolvo.webp">
+<h3>Blush en polvo</h3>
+<p>$8.000</p>
+<button onclick="agregarCarrito('Blush en polvo',8000,'b2')">Agregar</button>
+</div>
+
+<div class="producto">
+<img id="corrector" src="IMAGENES/corrector (2).webp">
+<h3>Corrector</h3>
+<p>$16.000</p>
+<button onclick="agregarCarrito('Corrector',16000,'c1')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/PolvoCompacto2.jpg">
+<h3>Polvo compacto</h3>
+<p>$9.000</p>
+<button onclick="agregarCarrito('Polvo compacto',9000,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/iluminadorencrema.webp">
+<h3>Iluminador en crema</h3>
+<p>$23.000</p>
+<button onclick="agregarCarrito('Iluminador',23000,'null')">Agregar</button>
+</div>
+
+</div>
+
+<!-- LABIOS -->
+<h2>Labios</h2>
+<div class="container">
+
+<div class="producto">
+<img id="gloss" src="IMAGENES/glossengol.jpg">
+<h3>Lip Gloss</h3>
+<p>$8.000</p>
+<button onclick="agregarCarrito('Gloss',8000,'g1')">Agregar</button>
+</div>
+
+<div class="producto">
+<img id="tinta" src="IMAGENES/tinta.jpg">
+<h3>Tinta labios</h3>
+<p>$7.000</p>
+<button onclick="agregarCarrito('Tinta labios',7000,'t1')">Agregar</button>
+</div>
+
+</div>
+
+<!-- OJOS -->
+<h2>Ojos</h2>
+<div class="container">
+
+<div class="producto">
+<img src="IMAGENES/lapiz.jpg">
+<h3>Lápiz ojos</h3>
+<p>$2.000</p>
+<button onclick="agregarCarrito('Lapiz',2000,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/PESTANINA.webp">
+<h3>Máscara de pestañas</h3>
+<p>$12.000</p>
+<button onclick="agregarCarrito('Mascara',12000,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/Delineador.png">
+<h3>Delineador</h3>
+<p>$14.500</p>
+<button onclick="agregarCarrito('Delineador',14500,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/sombra.jpg">
+<h3>Paleta de sombras</h3>
+<p>$36.000</p>
+<button onclick="agregarCarrito('Sombras',36000,'null')">Agregar</button>
+</div>
+
+</div>
+
+<!-- ACCESORIOS -->
+<h2>Accesorios</h2>
+<div class="container">
+
+<div class="producto">
+<img src="IMAGENES/BROCHAICONIK.webp">
+<h3>Brocha</h3>
+<p>$12.000</p>
+<button onclick="agregarCarrito('Brocha',12000,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/Beauty Blender.jpg">
+<h3>Beauty Blender</h3>
+<p>$5.000</p>
+<button onclick="agregarCarrito('Blender',5000,'null')">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="IMAGENES/parchesdegranitos.jpg">
+<h3>Parches</h3>
+<p>$700</p>
+<button onclick="agregarCarrito('Parches',700,'null')">Agregar</button>
+</div>
+
+</div>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function cambiarImagen(id, ruta){
+    document.getElementById(id).src = ruta;
+}
+
+function agregarCarrito(nombre, precio, idSelect){
+    let tono = "";
+
+    if(idSelect !== "null"){
+        let select = document.getElementById(idSelect);
+        tono = select.value;
+    }
+
+    let producto = nombre + (tono ? " ("+tono+")" : "");
+
+    carrito.push({producto, precio});
+    total += precio;
+
+    actualizarCarrito();
+}
+
+function actualizarCarrito(){
+    let lista = document.getElementById("carritoLista");
+    lista.innerHTML = "";
+
+    carrito.forEach((item, index)=>{
+        let li = document.createElement("li");
+        li.innerHTML = item.producto + " $" + item.precio +
+        ` <button onclick="eliminar(${index})">❌</button>`;
+        lista.appendChild(li);
+    });
+
+    document.getElementById("total").textContent = total;
+}
+
+function eliminar(index){
+    total -= carrito[index].precio;
+    carrito.splice(index,1);
+    actualizarCarrito();
+}
+
+function vaciarCarrito(){
+    carrito = [];
+    total = 0;
+    actualizarCarrito();
+}
+
+function comprarTodo(){
+    let mensaje = "Hola, quiero comprar:%0A";
+
+    carrito.forEach(item=>{
+        mensaje += "- " + item.producto + " $" + item.precio + "%0A";
+    });
+
+    mensaje += "%0ATotal: $" + total + " 💕";
+
+    let numero = "573052590331";
+    let url = "https://wa.me/" + numero + "?text=" + mensaje;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
