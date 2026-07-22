@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="imagenes/logo.png">
 <meta charset="UTF-8">
 <title>Sojo’s Makeup Store</title>
 
@@ -8,7 +9,7 @@
 body {font-family: Arial; background:#fff0f6; margin:0;}
 
 header {
-    background:#ff69b4;
+    background:#ffd6e4;
     color:white;
     text-align:center;
     padding:20px;
@@ -52,14 +53,30 @@ button {
     border-radius:10px;
     width:260px;
 }
+
+.encabezado{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+}
+
+.logo{
+    width:90px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>Sojo’s Makeup Store </h1>
-<p>Domicilios a Valledupar y envios a todo el pais</p>
+<div class="encabezado">
+<img src="imagenes/logo.png" class="logo">
+<div>
+<h1>Sojo's Makeup Store</h1>
+<p>Domicilios a Valledupar y envíos a todo el país</p>
+</div>
+</div>
 </header>
 
 <!-- 🛒 CARRITO -->
